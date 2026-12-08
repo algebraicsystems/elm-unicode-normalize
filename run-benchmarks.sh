@@ -2,7 +2,32 @@
 
 set -e
 
-pnpm exec -- parcel build benchmarks/index.js >/dev/null
+OUT_DIR="dist/bench-size"
+mkdir -p "$OUT_DIR"
 
-echo "Compiled (uncompressed) bundle size is $(cat dist/index.js | wc -c) bytes"
-echo "Compressed bundle size is $(cat dist/index.js | gzip | wc -c) bytes"
+(
+    cd benchmarks
+    ../node_modules/.bin/elm make --optimize src/Baseline.elm --output="../$OUT_DIR/baseline.raw.js" >/dev/null
+    ../node_modules/.bin/elm make --optimize src/Main.elm --output="../$OUT_DIR/main.raw.js" >/dev/null
+)
+
+pnpm exec parcel build benchmarks/baseline.js --dist-dir "$OUT_DIR" >/dev/null
+pnpm exec parcel build benchmarks/index.js --dist-dir "$OUT_DIR" >/dev/null
+
+BASE_RAW=$(wc -c < "$OUT_DIR/baseline.raw.js")
+BASE_MIN=$(wc -c < "$OUT_DIR/baseline.js")
+BASE_GZ=$(gzip -c "$OUT_DIR/baseline.js" | wc -c)
+
+MAIN_RAW=$(wc -c < "$OUT_DIR/main.raw.js")
+MAIN_MIN=$(wc -c < "$OUT_DIR/index.js")
+MAIN_GZ=$(gzip -c "$OUT_DIR/index.js" | wc -c)
+
+DELTA_RAW=$((MAIN_RAW - BASE_RAW))
+DELTA_MIN=$((MAIN_MIN - BASE_MIN))
+DELTA_GZ=$((MAIN_GZ - BASE_GZ))
+
+printf "%-22s %12s %12s %12s\n" "Bundle" "Unminified" "Minified" "Min + Gzip"
+printf "%-22s %12s %12s %12s\n" "----------------------" "------------" "------------" "------------"
+printf "%-22s %10d B %10d B %10d B\n" "Baseline" "$BASE_RAW" "$BASE_MIN" "$BASE_GZ"
+printf "%-22s %10d B %10d B %10d B\n" "With package" "$MAIN_RAW" "$MAIN_MIN" "$MAIN_GZ"
+printf "%-22s %10d B %10d B %10d B\n" "Difference" "$DELTA_RAW" "$DELTA_MIN" "$DELTA_GZ"
