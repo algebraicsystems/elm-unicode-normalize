@@ -1,4 +1,4 @@
-port module Main exposing (main)
+port module SizeMain exposing (main)
 
 import Platform
 import Unicode.Normalize exposing (Form(..), normalize)
