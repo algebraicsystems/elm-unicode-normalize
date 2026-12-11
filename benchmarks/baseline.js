@@ -1,3 +1,3 @@
-import Elm from './src/Baseline.elm';
+import Elm from './src/SizeBaseline.elm';
 
-Elm.Baseline.init();
+Elm.SizeBaseline.init();

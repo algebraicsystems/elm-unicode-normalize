@@ -1,6 +1,7 @@
-port module Baseline exposing (main)
+port module SizeWithNormalize exposing (main)
 
 import Platform
+import Unicode.Normalize exposing (Form(..), normalize)
 
 
 port receiveInputString : (String -> msg) -> Sub msg
@@ -40,4 +41,4 @@ update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
     case msg of
         GotInputString inputString ->
-            ( model, sendNormalizedString inputString )
+            ( model, sendNormalizedString (normalize NFC inputString) )

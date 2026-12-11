@@ -7,8 +7,8 @@ mkdir -p "$OUT_DIR"
 
 (
     cd benchmarks
-    ../node_modules/.bin/elm make --optimize src/Baseline.elm --output="../$OUT_DIR/baseline.raw.js" >/dev/null
-    ../node_modules/.bin/elm make --optimize src/SizeMain.elm --output="../$OUT_DIR/main.raw.js" >/dev/null
+    ../node_modules/.bin/elm make --optimize src/SizeBaseline.elm --output="../$OUT_DIR/baseline.raw.js" >/dev/null
+    ../node_modules/.bin/elm make --optimize src/SizeWithNormalize.elm --output="../$OUT_DIR/main.raw.js" >/dev/null
 )
 
 pnpm exec parcel build benchmarks/baseline.js --dist-dir "$OUT_DIR" >/dev/null
