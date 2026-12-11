@@ -1,7 +1,10 @@
 allowBuilds:
   '@parcel/watcher': true
   '@swc/core': true
+  canvas: true
   elm: true
   elm-format: true
+  elm-json: true
+  elm-test-rs: true
   lmdb: true
   msgpackr-extract: true

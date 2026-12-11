@@ -18,6 +18,17 @@ review: | node_modules
 test: tests/TestNormalize.elm | node_modules
 	pnpm run test
 
+.PHONY: bench
+bench: bench-size bench-perf
+
+.PHONY: bench-size
+bench-size: src/Unicode/Normalize/Internal.elm | node_modules
+	sh ./run-bench-size.sh
+
+.PHONY: bench-perf
+bench-perf: src/Unicode/Normalize/Internal.elm | node_modules
+	sh ./run-bench-perf.sh
+
 
 UnicodeData.txt:
 	curl -fsSL -o $@ $(BASE_URL)/$@
